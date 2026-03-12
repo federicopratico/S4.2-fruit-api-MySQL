@@ -6,7 +6,6 @@ public record RequestProviderDTO(
         @NotBlank(message = "Provide a name for the new provider")
         String name,
 
-        @NotBlank(message = "Provide a country for the new provider")
         String country
 ) {
 }
