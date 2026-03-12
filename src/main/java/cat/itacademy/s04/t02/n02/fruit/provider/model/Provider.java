@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Provider {
+
     @Id @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
