@@ -4,6 +4,7 @@ import cat.itacademy.s04.t02.n02.fruit.provider.dtos.RequestProviderDTO;
 import cat.itacademy.s04.t02.n02.fruit.provider.dtos.ResponseProviderDTO;
 import cat.itacademy.s04.t02.n02.fruit.provider.services.ProviderService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -22,6 +23,9 @@ public class ProviderController {
 
     @PostMapping
     ResponseEntity<ResponseProviderDTO> createProvider(@Valid @RequestBody RequestProviderDTO createProviderDTO) {
-        return null;
+        ResponseProviderDTO response =  providerService.createProvider(createProviderDTO);
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(response);
     }
 }
