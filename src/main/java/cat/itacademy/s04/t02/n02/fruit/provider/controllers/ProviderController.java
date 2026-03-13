@@ -35,4 +35,13 @@ public class ProviderController {
                 .status(HttpStatus.OK)
                 .body(response);
     }
+
+    @PutMapping("/{id}")
+    ResponseEntity<ResponseProviderDTO> updateProvider(@PathVariable Long id, @Valid @RequestBody RequestProviderDTO updateProviderDTO) {
+        ResponseProviderDTO response = providerService.updateProvider(id, updateProviderDTO);
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(response);
+    }
+
 }
