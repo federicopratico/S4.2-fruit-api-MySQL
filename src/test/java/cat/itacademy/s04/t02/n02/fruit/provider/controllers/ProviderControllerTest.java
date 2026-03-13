@@ -13,8 +13,11 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import tools.jackson.databind.ObjectMapper;
 
+import java.util.List;
+
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -91,5 +94,42 @@ class ProviderControllerTest {
                 .andExpect(jsonPath("$.errors").doesNotExist());
 
         verify(providerService).createProvider(any());
+    }
+
+    @Test
+    void getAllProviders_whenThereAreProviders_shouldReturn200andAListOfResponseProviderDTO() throws Exception {
+
+        List<ResponseProviderDTO> output = List.of(
+                new ResponseProviderDTO(1L, "Provider0", "Spain"),
+                new ResponseProviderDTO(2L, "Provider1", "France")
+        );
+
+        when(providerService.getAllProviders()).thenReturn(output);
+
+        mockMvc.perform(get("/providers"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$[0].id").value(1))
+                .andExpect(jsonPath("$[0].name").value("Provider0"))
+                .andExpect(jsonPath("$[0].country").value("Spain"))
+                .andExpect(jsonPath("$[1].id").value(2))
+                .andExpect(jsonPath("$[1].name").value("Provider1"))
+                .andExpect(jsonPath("$[1].country").value("France"));
+
+        verify(providerService).getAllProviders();
+    }
+
+    @Test
+    void getAllProviders_whenThereAreNoProviders_shouldReturn200AndTheEmptyList() throws Exception {
+
+        when(providerService.getAllProviders()).thenReturn(List.of());
+
+        mockMvc.perform(get("/providers"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray())
+                .andExpect(jsonPath("$.length()").value(0));
+
+        verify(providerService).getAllProviders();
     }
 }
