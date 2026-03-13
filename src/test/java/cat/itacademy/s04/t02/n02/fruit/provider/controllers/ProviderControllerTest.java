@@ -1,8 +1,8 @@
 package cat.itacademy.s04.t02.n02.fruit.provider.controllers;
 
 import cat.itacademy.s04.t02.n02.fruit.exceptions.DuplicateResourceException;
-import cat.itacademy.s04.t02.n02.fruit.provider.DTOs.RequestProviderDTO;
-import cat.itacademy.s04.t02.n02.fruit.provider.DTOs.ResponseProviderDTO;
+import cat.itacademy.s04.t02.n02.fruit.provider.dtos.RequestProviderDTO;
+import cat.itacademy.s04.t02.n02.fruit.provider.dtos.ResponseProviderDTO;
 import cat.itacademy.s04.t02.n02.fruit.provider.services.ProviderService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,7 +1,7 @@
 package cat.itacademy.s04.t02.n02.fruit.provider.controllers;
 
-import cat.itacademy.s04.t02.n02.fruit.provider.DTOs.RequestProviderDTO;
-import cat.itacademy.s04.t02.n02.fruit.provider.DTOs.ResponseProviderDTO;
+import cat.itacademy.s04.t02.n02.fruit.provider.dtos.RequestProviderDTO;
+import cat.itacademy.s04.t02.n02.fruit.provider.dtos.ResponseProviderDTO;
 import cat.itacademy.s04.t02.n02.fruit.provider.services.ProviderService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
