@@ -8,6 +8,8 @@ import cat.itacademy.s04.t02.n02.fruit.provider.model.Provider;
 import cat.itacademy.s04.t02.n02.fruit.provider.repository.ProviderRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class ProviderServiceImpl implements ProviderService {
 
@@ -29,5 +31,12 @@ public class ProviderServiceImpl implements ProviderService {
 
         return ProviderMapper.toProviderDTO(
                 providerRepository.save(newProvider));
+    }
+
+    @Override
+    public List<ResponseProviderDTO> getAllProviders() {
+        return providerRepository.findAll().stream()
+                .map(ProviderMapper::toProviderDTO)
+                .toList();
     }
 }
