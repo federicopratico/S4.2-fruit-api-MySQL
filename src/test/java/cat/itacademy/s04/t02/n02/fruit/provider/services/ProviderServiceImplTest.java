@@ -11,6 +11,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -59,5 +60,46 @@ class ProviderServiceImplTest {
 
         verify(providerRepository).findByName("ExistingProvider");
         verify(providerRepository, never()).save(any(Provider.class));
+    }
+
+    @Test
+    void getAllProviders_whenDBisNotEmpty_shouldReturnListOfResponseProviderDTO() {
+
+        List<Provider> providers = List.of(
+                new Provider(1L, "Provider0", "Spain"),
+                new Provider(2L, "Provider1", "France")
+        );
+
+        when(providerRepository.findAll()).thenReturn(providers);
+
+        List<ResponseProviderDTO> result = providerService.getAllProviders();
+
+        assertFalse(result.isEmpty());
+        assertEquals(2, result.size());
+
+        ResponseProviderDTO first = result.getFirst();
+        assertEquals(1L, first.id());
+        assertEquals("Provider0", first.name());
+        assertEquals("Spain", first.country());
+
+        ResponseProviderDTO second = result.get(1);
+        assertEquals(2L, second.id());
+        assertEquals("Provider1", second.name());
+        assertEquals("France", second.country());
+
+        verify(providerRepository).findAll();
+    }
+
+    @Test
+    void getAllProviders_whenDBIsEmpty_shouldReturnTheEmptyList() {
+
+        when(providerRepository.findAll()).thenReturn(List.of());
+
+        List<ResponseProviderDTO> result = providerService.getAllProviders();
+
+        assertTrue(result.isEmpty());
+        assertEquals(0, result.size());
+
+        verify(providerRepository).findAll();
     }
 }
