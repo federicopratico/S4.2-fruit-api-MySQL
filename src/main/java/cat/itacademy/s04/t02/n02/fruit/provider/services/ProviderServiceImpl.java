@@ -1,6 +1,7 @@
 package cat.itacademy.s04.t02.n02.fruit.provider.services;
 
 import cat.itacademy.s04.t02.n02.fruit.exceptions.DuplicateResourceException;
+import cat.itacademy.s04.t02.n02.fruit.exceptions.ResourceNotFoundException;
 import cat.itacademy.s04.t02.n02.fruit.provider.dtos.RequestProviderDTO;
 import cat.itacademy.s04.t02.n02.fruit.provider.dtos.ResponseProviderDTO;
 import cat.itacademy.s04.t02.n02.fruit.provider.mappers.ProviderMapper;
@@ -38,5 +39,12 @@ public class ProviderServiceImpl implements ProviderService {
         return providerRepository.findAll().stream()
                 .map(ProviderMapper::toProviderDTO)
                 .toList();
+    }
+
+    @Override
+    public ResponseProviderDTO getProviderByID(Long id) {
+        return providerRepository.findById(id)
+                .map(ProviderMapper::toProviderDTO)
+                .orElseThrow(() -> new ResourceNotFoundException("Provider not found with id: " + id));
     }
 }

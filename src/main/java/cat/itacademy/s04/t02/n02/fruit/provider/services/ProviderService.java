@@ -9,4 +9,5 @@ public interface ProviderService {
 
     ResponseProviderDTO createProvider(RequestProviderDTO createProviderDTO);
     List<ResponseProviderDTO> getAllProviders();
+    ResponseProviderDTO getProviderByID(Long id);
 }
