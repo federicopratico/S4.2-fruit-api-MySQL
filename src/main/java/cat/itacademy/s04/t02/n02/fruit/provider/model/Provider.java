@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Table(name = "providers")
 public class Provider {
 
     @Id @GeneratedValue(strategy = GenerationType.AUTO)
