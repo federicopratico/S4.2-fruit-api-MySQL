@@ -1,12 +1,21 @@
 package cat.itacademy.s04.t02.n02.fruit.provider.services;
 
+import cat.itacademy.s04.t02.n02.fruit.exceptions.DuplicateResourceException;
+import cat.itacademy.s04.t02.n02.fruit.provider.dtos.RequestProviderDTO;
+import cat.itacademy.s04.t02.n02.fruit.provider.dtos.ResponseProviderDTO;
+import cat.itacademy.s04.t02.n02.fruit.provider.model.Provider;
 import cat.itacademy.s04.t02.n02.fruit.provider.repository.ProviderRepository;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class ProviderServiceImplTest {
@@ -17,4 +26,38 @@ class ProviderServiceImplTest {
     @InjectMocks
     ProviderServiceImpl providerService;
 
+    @Test
+    void createProvider_whenNoDuplicateProvider_shouldReturnResponseProviderDTOAndSuccessfullyCreateAProvider() {
+
+        RequestProviderDTO input = new RequestProviderDTO("NewProvider", "Spain");
+
+        when(providerRepository.findByName("NewProvider")).thenReturn(Optional.empty());
+        when(providerRepository.save(any(Provider.class)))
+                .thenReturn(new Provider(1L, "NewProvider", "Spain"));
+
+        ResponseProviderDTO result = providerService.createProvider(input);
+
+        assertNotNull(result);
+        assertEquals(1L, result.id());
+        assertEquals("NewProvider", result.name());
+        assertEquals("Spain", result.country());
+
+        verify(providerRepository).findByName("NewProvider");
+        verify(providerRepository).save(any(Provider.class));
+    }
+
+    @Test
+    void createProvider_whenDuplicateProvider_shouldThrowDuplicateResourceExceptionAndCreateNoProvider() {
+
+        RequestProviderDTO input = new RequestProviderDTO("ExistingProvider", "Spain");
+
+        Provider existingProvider = new Provider(1L, "ExistingProvider", "Spain");
+
+        when(providerRepository.findByName("ExistingProvider")).thenReturn(Optional.of(existingProvider));
+
+        assertThrows(DuplicateResourceException.class, () -> providerService.createProvider(input));
+
+        verify(providerRepository).findByName("ExistingProvider");
+        verify(providerRepository, never()).save(any(Provider.class));
+    }
 }
