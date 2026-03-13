@@ -8,6 +8,10 @@ import java.util.List;
 public interface ProviderService {
 
     ResponseProviderDTO createProvider(RequestProviderDTO createProviderDTO);
+
     List<ResponseProviderDTO> getAllProviders();
+
     ResponseProviderDTO getProviderByID(Long id);
+
+    ResponseProviderDTO updateProvider(Long id, RequestProviderDTO updateProviderDTO);
 }
