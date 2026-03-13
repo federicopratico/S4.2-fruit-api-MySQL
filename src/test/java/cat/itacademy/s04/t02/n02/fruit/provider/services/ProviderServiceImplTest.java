@@ -1,6 +1,7 @@
 package cat.itacademy.s04.t02.n02.fruit.provider.services;
 
 import cat.itacademy.s04.t02.n02.fruit.exceptions.DuplicateResourceException;
+import cat.itacademy.s04.t02.n02.fruit.exceptions.ResourceNotFoundException;
 import cat.itacademy.s04.t02.n02.fruit.provider.dtos.RequestProviderDTO;
 import cat.itacademy.s04.t02.n02.fruit.provider.dtos.ResponseProviderDTO;
 import cat.itacademy.s04.t02.n02.fruit.provider.model.Provider;
@@ -101,5 +102,34 @@ class ProviderServiceImplTest {
         assertEquals(0, result.size());
 
         verify(providerRepository).findAll();
+    }
+
+    @Test
+    void getProviderById_whenIdExists_shouldReturnTheCorrespondingProvider() {
+
+        Long id = 1L;
+        Provider existingProvider = new Provider(id, "ExistingProvider", "Spain");
+
+        when(providerRepository.findById(id)).thenReturn(Optional.of(existingProvider));
+
+        ResponseProviderDTO result = providerService.getProviderByID(id);
+
+        assertNotNull(result);
+        assertEquals(id, result.id());
+        assertEquals("ExistingProvider", result.name());
+        assertEquals("Spain", result.country());
+
+        verify(providerRepository).findById(any(Long.class));
+    }
+
+    @Test
+    void getProviderById_whenIdDoesNotExist_shouldThrowResourceNotFoundException() {
+        Long id = 1L;
+        when(providerRepository.findById(id)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class,
+                () -> providerService.getProviderByID(id));
+
+        verify(providerRepository).findById(any(Long.class));
     }
 }
