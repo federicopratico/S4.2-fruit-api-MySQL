@@ -87,7 +87,7 @@ class ProviderControllerTest {
                         .content(jsonBody))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.status").value(HttpStatus.CONFLICT.value()))
-                .andExpect(jsonPath("$.message").value(input.name() + "name already exists. Duplicate provider's names are not allowed"))
+                .andExpect(jsonPath("$.message").value(input.name() + " name already exists. Duplicate provider's names are not allowed"))
                 .andExpect(jsonPath("$.errors").doesNotExist());
 
         verify(providerService).createProvider(any());
