@@ -132,4 +132,63 @@ class ProviderServiceImplTest {
 
         verify(providerRepository).findById(any(Long.class));
     }
+
+    @Test
+    void updateProvider_whenProviderExists_shouldReturnUpdatedResponseProviderDTO() {
+
+        Long id = 1L;
+        RequestProviderDTO input = new RequestProviderDTO("NewName", "NewCountry");
+        Provider existingProvider = new Provider(id, "OldName", "OldCountry");
+        Provider updatedProvider = new Provider(id, "NewName", "NewCountry");
+
+        when(providerRepository.findById(id)).thenReturn(Optional.of(existingProvider));
+        when(providerRepository.findByNameAndIdNot("NewName", id)).thenReturn(Optional.empty());
+        when(providerRepository.save(any(Provider.class))).thenReturn(updatedProvider);
+
+        ResponseProviderDTO result = providerService.updateProvider(id, input);
+
+        assertNotNull(result);
+        assertEquals(id, result.id());
+        assertEquals("NewName", result.name());
+        assertEquals("NewCountry", result.country());
+
+        verify(providerRepository).findById(id);
+        verify(providerRepository).findByNameAndIdNot("NewName", id);
+        verify(providerRepository).save(any(Provider.class));
+    }
+
+    @Test
+    void updateProvider_whenProviderDoesNotExist_shouldThrowResourceNotFoundException() {
+
+        Long id = 99L;
+        RequestProviderDTO input = new RequestProviderDTO("NewName", "NewCountry");
+
+        when(providerRepository.findById(id)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class,
+                () -> providerService.updateProvider(id, input));
+
+        verify(providerRepository).findById(id);
+        verify(providerRepository, never()).findByNameAndIdNot(any(), any());
+        verify(providerRepository, never()).save(any());
+    }
+
+    @Test
+    void updateProvider_whenDuplicateName_shouldThrowDuplicateResourceException() {
+
+        Long id = 1L;
+        RequestProviderDTO input = new RequestProviderDTO("ExistingName", "Spain");
+        Provider existingProvider = new Provider(id, "OldName", "Spain");
+        Provider duplicate = new Provider(2L, "ExistingName", "France");
+
+        when(providerRepository.findById(id)).thenReturn(Optional.of(existingProvider));
+        when(providerRepository.findByNameAndIdNot("ExistingName", id)).thenReturn(Optional.of(duplicate));
+
+        assertThrows(DuplicateResourceException.class,
+                () -> providerService.updateProvider(id, input));
+
+        verify(providerRepository).findById(id);
+        verify(providerRepository).findByNameAndIdNot("ExistingName", id);
+        verify(providerRepository, never()).save(any());
+    }
 }
