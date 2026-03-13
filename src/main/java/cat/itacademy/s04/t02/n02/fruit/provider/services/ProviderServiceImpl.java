@@ -2,6 +2,7 @@ package cat.itacademy.s04.t02.n02.fruit.provider.services;
 
 import cat.itacademy.s04.t02.n02.fruit.exceptions.DuplicateResourceException;
 import cat.itacademy.s04.t02.n02.fruit.exceptions.ResourceNotFoundException;
+import cat.itacademy.s04.t02.n02.fruit.fruit.model.Fruit;
 import cat.itacademy.s04.t02.n02.fruit.provider.dtos.RequestProviderDTO;
 import cat.itacademy.s04.t02.n02.fruit.provider.dtos.ResponseProviderDTO;
 import cat.itacademy.s04.t02.n02.fruit.provider.mappers.ProviderMapper;
@@ -10,6 +11,7 @@ import cat.itacademy.s04.t02.n02.fruit.provider.repository.ProviderRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ProviderServiceImpl implements ProviderService {
@@ -46,5 +48,23 @@ public class ProviderServiceImpl implements ProviderService {
         return providerRepository.findById(id)
                 .map(ProviderMapper::toProviderDTO)
                 .orElseThrow(() -> new ResourceNotFoundException("Provider not found with id: " + id));
+    }
+
+    @Override
+    public ResponseProviderDTO updateProvider(Long id, RequestProviderDTO updateProviderDTO) {
+
+        Provider existingProvider = providerRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Provider not found with id: " + id));
+
+        providerRepository.findByNameAndIdNot(updateProviderDTO.name(), id)
+                        .ifPresent(provider -> {
+                                    throw new DuplicateResourceException(updateProviderDTO.name() + " name already exists. Duplicate provider's names are not allowed");
+                                });
+
+        existingProvider.setName(updateProviderDTO.name());
+        existingProvider.setCountry(updateProviderDTO.country());
+
+        return ProviderMapper.toProviderDTO(
+                providerRepository.save(existingProvider));
     }
 }
