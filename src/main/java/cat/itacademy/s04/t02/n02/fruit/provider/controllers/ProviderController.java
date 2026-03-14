@@ -44,4 +44,11 @@ public class ProviderController {
                 .body(response);
     }
 
+    @DeleteMapping("/{id}")
+    ResponseEntity<Void> deleteProvider(@PathVariable Long id) {
+
+        providerService.deleteProvider(id);
+
+        return ResponseEntity.noContent().build();
+    }
 }
