@@ -1,6 +1,7 @@
 package cat.itacademy.s04.t02.n02.fruit.provider.controllers;
 
 import cat.itacademy.s04.t02.n02.fruit.exceptions.DuplicateResourceException;
+import cat.itacademy.s04.t02.n02.fruit.exceptions.ResourceInUseException;
 import cat.itacademy.s04.t02.n02.fruit.exceptions.ResourceNotFoundException;
 import cat.itacademy.s04.t02.n02.fruit.provider.dtos.RequestProviderDTO;
 import cat.itacademy.s04.t02.n02.fruit.provider.dtos.ResponseProviderDTO;
@@ -215,5 +216,52 @@ class ProviderControllerTest {
                 .andExpect(jsonPath("$.errors").doesNotExist());
 
         verify(providerService).updateProvider(any(Long.class), any(RequestProviderDTO.class));
+    }
+
+    @Test
+    void deleteProvider_whenProviderExistsAndHasNoFruitsAssociated_shouldReturn204AndDeleteProviderSuccessfully() throws Exception {
+
+        Long id = 1L;
+
+        doNothing().when(providerService).deleteProvider(id);
+
+        mockMvc.perform(delete("/providers/{id}", id))
+                .andExpect(status().isNoContent());
+
+        verify(providerService).deleteProvider(id);
+    }
+
+    @Test
+    void deleteProvider_whenProviderDoesNotExist_shouldReturn404() throws Exception {
+
+        Long id = 1L;
+
+        doThrow(new ResourceNotFoundException("Provider to delete not found with id: " + id))
+                .when(providerService).deleteProvider(id);
+
+        mockMvc.perform(delete("/providers/{id}", id))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(HttpStatus.NOT_FOUND.value()))
+                .andExpect(jsonPath("$.message").value("Provider to delete not found with id: " + id))
+                .andExpect(jsonPath("$.errors").doesNotExist());
+
+        verify(providerService).deleteProvider(id);
+    }
+
+    @Test
+    void deleteProvider_whenProviderHasFruitsAssociated_shouldReturn400() throws Exception {
+
+        Long id = 1L;
+
+        doThrow(new ResourceInUseException("Delete providers with fruits associated is forbidden"))
+                .when(providerService).deleteProvider(id);
+
+        mockMvc.perform(delete("/providers/{id}", id))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(HttpStatus.BAD_REQUEST.value()))
+                .andExpect(jsonPath("$.message").value("Delete providers with fruits associated is forbidden"))
+                .andExpect(jsonPath("$.errors").doesNotExist());
+
+        verify(providerService).deleteProvider(id);
     }
 }
