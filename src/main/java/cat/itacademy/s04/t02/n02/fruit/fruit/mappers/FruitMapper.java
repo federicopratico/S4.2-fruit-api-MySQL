@@ -12,13 +12,12 @@ public class FruitMapper {
         return new ResponseFruitDTO(fruit.getId(), fruit.getName(), fruit.getWeightInKilos(), fruit.getProvider().getId());
     }
 
-    public static Fruit toFruit(CreateFruitDTO createFruitDTO) {
-        Provider onlyProviderId = new Provider(createFruitDTO.providerId(), null, null);
+    public static Fruit toFruit(CreateFruitDTO createFruitDTO, Provider provider) {
         return new Fruit(
                 null,
                 createFruitDTO.name(),
                 createFruitDTO.weightInKilos(),
-                onlyProviderId
+                provider
         );
     }
 }
