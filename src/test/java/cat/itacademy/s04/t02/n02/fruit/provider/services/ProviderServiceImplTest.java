@@ -1,7 +1,9 @@
 package cat.itacademy.s04.t02.n02.fruit.provider.services;
 
 import cat.itacademy.s04.t02.n02.fruit.exceptions.DuplicateResourceException;
+import cat.itacademy.s04.t02.n02.fruit.exceptions.ResourceInUseException;
 import cat.itacademy.s04.t02.n02.fruit.exceptions.ResourceNotFoundException;
+import cat.itacademy.s04.t02.n02.fruit.fruit.services.FruitService;
 import cat.itacademy.s04.t02.n02.fruit.provider.dtos.RequestProviderDTO;
 import cat.itacademy.s04.t02.n02.fruit.provider.dtos.ResponseProviderDTO;
 import cat.itacademy.s04.t02.n02.fruit.provider.model.Provider;
@@ -23,10 +25,13 @@ import static org.mockito.Mockito.*;
 class ProviderServiceImplTest {
 
     @Mock
-    ProviderRepository providerRepository;
+    private ProviderRepository providerRepository;
+
+    @Mock
+    private FruitService fruitService;
 
     @InjectMocks
-    ProviderServiceImpl providerService;
+    private ProviderServiceImpl providerService;
 
     @Test
     void createProvider_whenNoDuplicateProvider_shouldReturnResponseProviderDTOAndSuccessfullyCreateAProvider() {
@@ -198,10 +203,39 @@ class ProviderServiceImplTest {
         Provider existingProvider = new Provider(id, "Existing provider", "Spain");
 
         when(providerRepository.findById(id)).thenReturn(Optional.of(existingProvider));
+        when(fruitService.hasFruitsByProviderId(id)).thenReturn(false);
 
         providerService.deleteProvider(id);
 
         verify(providerRepository).findById(id);
+        verify(fruitService).hasFruitsByProviderId(id);
         verify(providerRepository).delete(existingProvider);
+    }
+
+    @Test
+    void deleteProvider_whenProviderDoesNotExist_shouldThrowResourceNotFoundException() {
+        long id = 1L;
+
+        when(providerRepository.findById(id)).thenReturn(Optional.empty());
+
+        assertThrows(ResourceNotFoundException.class, () -> providerService.deleteProvider(id));
+
+        verify(providerRepository).findById(id);
+        verify(providerRepository, never()).delete(any(Provider.class));
+    }
+
+    @Test
+    void deleteProvider_whenProviderHasFruits_shouldThrowResourceInUseException() {
+        long id = 1L;
+        Provider existingProvider = new Provider(id, "Existing provider", "Spain");
+
+        when(providerRepository.findById(id)).thenReturn(Optional.of(existingProvider));
+        when(fruitService.hasFruitsByProviderId(id)).thenReturn(true);
+
+        assertThrows(ResourceInUseException.class, () -> providerService.deleteProvider(id));
+
+        verify(providerRepository).findById(id);
+        verify(fruitService).hasFruitsByProviderId(id);
+        verify(providerRepository, never()).delete(existingProvider);
     }
 }
