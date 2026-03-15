@@ -75,4 +75,9 @@ public class FruitServiceImpl implements FruitService {
                 .map(FruitMapper::toFruitDTO)
                 .orElseThrow(() -> new ResourceNotFoundException("Fruit not found with id: " +id));
     }
+
+    @Override
+    public boolean hasFruitsByProviderId(Long id) {
+        return fruitRepository.existsFruitByProviderId(id);
+    }
 }
