@@ -110,6 +110,25 @@ class FruitControllerTest {
     }
 
     @Test
+    void createFruit_whenProviderDoesNotExist_shouldReturn404NotFound() throws Exception {
+
+        CreateFruitDTO nonExistentProviderInput = new CreateFruitDTO("Apple", 3, 10L);
+
+        when(fruitService.createFruit(nonExistentProviderInput))
+                .thenThrow(new ResourceNotFoundException("Provider not found with id: " + nonExistentProviderInput.providerId()));
+
+        String jsonBody = objectMapper.writeValueAsString(nonExistentProviderInput);
+
+        mockMvc.perform(post("/fruits")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(jsonBody))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(404))
+                .andExpect(jsonPath("$.message").value("Provider not found with id: " + nonExistentProviderInput.providerId()))
+                .andExpect(jsonPath("$.errors.providerId").doesNotExist());
+    }
+
+    @Test
     void getAllFruits_whenThereAreFruits_shouldReturn200andAListOfResponseFruitDTO() throws Exception {
 
         List<ResponseFruitDTO> output = List.of(

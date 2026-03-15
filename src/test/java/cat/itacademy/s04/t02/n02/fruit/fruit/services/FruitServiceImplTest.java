@@ -7,7 +7,7 @@ import cat.itacademy.s04.t02.n02.fruit.fruit.dtos.UpdateFruitDTO;
 import cat.itacademy.s04.t02.n02.fruit.fruit.model.Fruit;
 import cat.itacademy.s04.t02.n02.fruit.fruit.repository.FruitRepository;
 import cat.itacademy.s04.t02.n02.fruit.provider.model.Provider;
-import org.hibernate.sql.Update;
+import cat.itacademy.s04.t02.n02.fruit.provider.services.ProviderService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -27,6 +27,9 @@ class FruitServiceImplTest {
     @Mock
     private FruitRepository fruitRepository;
 
+    @Mock
+    private ProviderService providerService;
+
     @InjectMocks
     private FruitServiceImpl fruitService;
 
@@ -35,6 +38,8 @@ class FruitServiceImplTest {
         CreateFruitDTO input = new CreateFruitDTO("Apple", 2, 10L);
         Provider provider = new Provider(10L, "Provider", "Spain");
 
+        when(providerService.getProviderEntityById(input.providerId()))
+                .thenReturn(provider);
         when(fruitRepository.save(any(Fruit.class)))
                 .thenReturn(new Fruit(1L, "Apple", 2, provider));
 
