@@ -71,4 +71,10 @@ public class ProviderServiceImpl implements ProviderService {
     @Override
     public void deleteProvider(Long id) {
     }
+
+    @Override
+    public Provider getProviderEntityById(Long id) {
+        return providerRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Provider not found with id: " + id));
+    }
 }
