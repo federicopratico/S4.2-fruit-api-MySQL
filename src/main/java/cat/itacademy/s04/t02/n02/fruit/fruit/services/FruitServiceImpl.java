@@ -7,6 +7,8 @@ import cat.itacademy.s04.t02.n02.fruit.fruit.dtos.UpdateFruitDTO;
 import cat.itacademy.s04.t02.n02.fruit.fruit.mappers.FruitMapper;
 import cat.itacademy.s04.t02.n02.fruit.fruit.model.Fruit;
 import cat.itacademy.s04.t02.n02.fruit.fruit.repository.FruitRepository;
+import cat.itacademy.s04.t02.n02.fruit.provider.model.Provider;
+import cat.itacademy.s04.t02.n02.fruit.provider.services.ProviderService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,17 +18,20 @@ public class FruitServiceImpl implements FruitService {
 
     private final FruitRepository fruitRepository;
 
-    public FruitServiceImpl(FruitRepository fruitRepository) {
+    private final ProviderService providerService;
+
+    public FruitServiceImpl(FruitRepository fruitRepository, ProviderService providerService) {
         this.fruitRepository = fruitRepository;
+        this.providerService = providerService;
     }
 
 
     @Override
     public ResponseFruitDTO createFruit(CreateFruitDTO createFruitDTO) {
 
-        Fruit newFruit = new Fruit();
-        newFruit.setName(createFruitDTO.name());
-        newFruit.setWeightInKilos(createFruitDTO.weightInKilos());
+        Provider provider = providerService.getProviderEntityById(createFruitDTO.providerId());
+
+        Fruit newFruit = FruitMapper.toFruit(createFruitDTO, provider);
 
         Fruit createdFruit = fruitRepository.save(newFruit);
 
