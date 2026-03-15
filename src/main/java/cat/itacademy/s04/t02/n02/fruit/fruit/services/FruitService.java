@@ -18,4 +18,6 @@ public interface FruitService {
     ResponseFruitDTO getFruitById(Long id);
 
     boolean hasFruitsByProviderId(Long id);
+
+    List<ResponseFruitDTO> getFruitsByProviderId(Long id);
 }

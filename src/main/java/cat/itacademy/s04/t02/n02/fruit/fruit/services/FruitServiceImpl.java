@@ -80,4 +80,14 @@ public class FruitServiceImpl implements FruitService {
     public boolean hasFruitsByProviderId(Long id) {
         return fruitRepository.existsFruitByProviderId(id);
     }
+
+    @Override
+    public List<ResponseFruitDTO> getFruitsByProviderId(Long id) {
+
+        providerService.getProviderByID(id);
+
+        return fruitRepository.findFruitsByProviderId(id).stream()
+                .map(FruitMapper::toFruitDTO)
+                .toList();
+    }
 }

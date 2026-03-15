@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -39,9 +40,10 @@ public class FruitController {
     }
 
     @GetMapping()
-    public ResponseEntity<List<ResponseFruitDTO>> getAllFruits() {
+    public ResponseEntity<List<ResponseFruitDTO>> getAllFruits(@RequestParam(required = false) Long providerId) {
 
-        List<ResponseFruitDTO> response = fruitService.getAllFruits();
+        List<ResponseFruitDTO> response = providerId != null ?
+                fruitService.getFruitsByProviderId(providerId) : fruitService.getAllFruits();
 
         return ResponseEntity
                 .status(HttpStatus.OK)
