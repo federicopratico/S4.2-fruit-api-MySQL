@@ -191,4 +191,17 @@ class ProviderServiceImplTest {
         verify(providerRepository).findByNameAndIdNot("ExistingName", id);
         verify(providerRepository, never()).save(any());
     }
+
+    @Test
+    void deleteProvider_whenProviderExists_shouldDeleteProviderSuccessfully() {
+        long id = 1L;
+        Provider existingProvider = new Provider(id, "Existing provider", "Spain");
+
+        when(providerRepository.findById(id)).thenReturn(Optional.of(existingProvider));
+
+        providerService.deleteProvider(id);
+
+        verify(providerRepository).findById(id);
+        verify(providerRepository).delete(existingProvider);
+    }
 }
