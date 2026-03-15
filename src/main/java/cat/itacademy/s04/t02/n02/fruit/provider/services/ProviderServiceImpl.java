@@ -1,8 +1,10 @@
 package cat.itacademy.s04.t02.n02.fruit.provider.services;
 
 import cat.itacademy.s04.t02.n02.fruit.exceptions.DuplicateResourceException;
+import cat.itacademy.s04.t02.n02.fruit.exceptions.ResourceInUseException;
 import cat.itacademy.s04.t02.n02.fruit.exceptions.ResourceNotFoundException;
 import cat.itacademy.s04.t02.n02.fruit.fruit.model.Fruit;
+import cat.itacademy.s04.t02.n02.fruit.fruit.services.FruitService;
 import cat.itacademy.s04.t02.n02.fruit.provider.dtos.RequestProviderDTO;
 import cat.itacademy.s04.t02.n02.fruit.provider.dtos.ResponseProviderDTO;
 import cat.itacademy.s04.t02.n02.fruit.provider.mappers.ProviderMapper;
@@ -18,8 +20,11 @@ public class ProviderServiceImpl implements ProviderService {
 
     private ProviderRepository providerRepository;
 
-    public ProviderServiceImpl(ProviderRepository providerRepository) {
+    private FruitService fruitService;
+
+    public ProviderServiceImpl(ProviderRepository providerRepository, FruitService fruitService) {
         this.providerRepository = providerRepository;
+        this.fruitService = fruitService;
     }
 
     @Override
@@ -70,6 +75,14 @@ public class ProviderServiceImpl implements ProviderService {
 
     @Override
     public void deleteProvider(Long id) {
+
+        Provider existingProvider = providerRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Provider to delete not found with id: " + id));
+
+        if(fruitService.hasFruitsByProviderId(id)) throw new ResourceInUseException("Cannot delete a provider with associated fruits");
+
+        providerRepository.delete(existingProvider);
+
     }
 
     @Override
