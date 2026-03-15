@@ -1,4 +1,4 @@
-package cat.itacademy.s04.t02.n02.fruit.provider.dtos;
+package cat.itacademy.s04.t02.n02.fruit.exceptions;
 
 import java.time.LocalDateTime;
 import java.util.Map;

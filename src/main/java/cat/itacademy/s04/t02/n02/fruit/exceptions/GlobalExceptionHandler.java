@@ -1,6 +1,5 @@
 package cat.itacademy.s04.t02.n02.fruit.exceptions;
 
-import cat.itacademy.s04.t02.n02.fruit.provider.dtos.ErrorResponseDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
