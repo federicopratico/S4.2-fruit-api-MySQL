@@ -1,11 +1,11 @@
 package cat.itacademy.s04.t02.n02.fruit.fruit.services;
 
-import cat.itacademy.s04.t02.n01.fruitapih2.dtos.RequestFruitDTO;
-import cat.itacademy.s04.t02.n01.fruitapih2.dtos.ResponseFruitDTO;
-import cat.itacademy.s04.t02.n01.fruitapih2.exception.ResourceNotFoundException;
-import cat.itacademy.s04.t02.n01.fruitapih2.mappers.FruitMapper;
-import cat.itacademy.s04.t02.n01.fruitapih2.model.Fruit;
-import cat.itacademy.s04.t02.n01.fruitapih2.repository.FruitRepository;
+import cat.itacademy.s04.t02.n02.fruit.exceptions.ResourceNotFoundException;
+import cat.itacademy.s04.t02.n02.fruit.fruit.dtos.RequestFruitDTO;
+import cat.itacademy.s04.t02.n02.fruit.fruit.dtos.ResponseFruitDTO;
+import cat.itacademy.s04.t02.n02.fruit.fruit.mappers.FruitMapper;
+import cat.itacademy.s04.t02.n02.fruit.fruit.model.Fruit;
+import cat.itacademy.s04.t02.n02.fruit.fruit.repository.FruitRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;

@@ -1,8 +1,8 @@
 package cat.itacademy.s04.t02.n02.fruit.fruit.controllers;
 
-import cat.itacademy.s04.t02.n01.fruitapih2.dtos.RequestFruitDTO;
-import cat.itacademy.s04.t02.n01.fruitapih2.dtos.ResponseFruitDTO;
-import cat.itacademy.s04.t02.n01.fruitapih2.services.FruitService;
+import cat.itacademy.s04.t02.n02.fruit.fruit.dtos.RequestFruitDTO;
+import cat.itacademy.s04.t02.n02.fruit.fruit.dtos.ResponseFruitDTO;
+import cat.itacademy.s04.t02.n02.fruit.fruit.services.FruitService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
