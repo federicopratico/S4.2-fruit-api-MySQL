@@ -1,6 +1,5 @@
 package cat.itacademy.s04.t02.n02.fruit.fruit.mappers;
 
-import cat.itacademy.s04.t02.n02.fruit.fruit.dtos.RequestFruitDTO;
 import cat.itacademy.s04.t02.n02.fruit.fruit.dtos.ResponseFruitDTO;
 import cat.itacademy.s04.t02.n02.fruit.fruit.model.Fruit;
 

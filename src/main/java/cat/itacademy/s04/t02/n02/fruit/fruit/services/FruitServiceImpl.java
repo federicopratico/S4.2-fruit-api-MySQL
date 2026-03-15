@@ -1,8 +1,9 @@
 package cat.itacademy.s04.t02.n02.fruit.fruit.services;
 
 import cat.itacademy.s04.t02.n02.fruit.exceptions.ResourceNotFoundException;
-import cat.itacademy.s04.t02.n02.fruit.fruit.dtos.RequestFruitDTO;
+import cat.itacademy.s04.t02.n02.fruit.fruit.dtos.CreateFruitDTO;
 import cat.itacademy.s04.t02.n02.fruit.fruit.dtos.ResponseFruitDTO;
+import cat.itacademy.s04.t02.n02.fruit.fruit.dtos.UpdateFruitDTO;
 import cat.itacademy.s04.t02.n02.fruit.fruit.mappers.FruitMapper;
 import cat.itacademy.s04.t02.n02.fruit.fruit.model.Fruit;
 import cat.itacademy.s04.t02.n02.fruit.fruit.repository.FruitRepository;
@@ -21,7 +22,7 @@ public class FruitServiceImpl implements FruitService {
 
 
     @Override
-    public ResponseFruitDTO createFruit(RequestFruitDTO createFruitDTO) {
+    public ResponseFruitDTO createFruit(CreateFruitDTO createFruitDTO) {
 
         Fruit newFruit = new Fruit();
         newFruit.setName(createFruitDTO.name());
@@ -33,7 +34,7 @@ public class FruitServiceImpl implements FruitService {
     }
 
     @Override
-    public ResponseFruitDTO updateFruit(long id, RequestFruitDTO updateFruitDTO) {
+    public ResponseFruitDTO updateFruit(long id, UpdateFruitDTO updateFruitDTO) {
 
         Fruit existingFruit = fruitRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Fruit to update not found with id: " +id));
