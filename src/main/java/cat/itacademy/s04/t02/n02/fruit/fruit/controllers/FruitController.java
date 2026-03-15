@@ -1,7 +1,8 @@
 package cat.itacademy.s04.t02.n02.fruit.fruit.controllers;
 
-import cat.itacademy.s04.t02.n02.fruit.fruit.dtos.RequestFruitDTO;
+import cat.itacademy.s04.t02.n02.fruit.fruit.dtos.CreateFruitDTO;
 import cat.itacademy.s04.t02.n02.fruit.fruit.dtos.ResponseFruitDTO;
+import cat.itacademy.s04.t02.n02.fruit.fruit.dtos.UpdateFruitDTO;
 import cat.itacademy.s04.t02.n02.fruit.fruit.services.FruitService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -21,7 +22,7 @@ public class FruitController {
     }
 
     @PostMapping()
-    public ResponseEntity<ResponseFruitDTO> createFruit(@Valid @RequestBody RequestFruitDTO createFruitDTO) {
+    public ResponseEntity<ResponseFruitDTO> createFruit(@Valid @RequestBody CreateFruitDTO createFruitDTO) {
 
         ResponseFruitDTO response = fruitService.createFruit(createFruitDTO);
 
@@ -57,7 +58,7 @@ public class FruitController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ResponseFruitDTO> updateFruit(@PathVariable long id, @Valid @RequestBody RequestFruitDTO updateFruitDTO) {
+    public ResponseEntity<ResponseFruitDTO> updateFruit(@PathVariable long id, @Valid @RequestBody UpdateFruitDTO updateFruitDTO) {
         ResponseFruitDTO response = fruitService.updateFruit(id, updateFruitDTO);
 
         return ResponseEntity
