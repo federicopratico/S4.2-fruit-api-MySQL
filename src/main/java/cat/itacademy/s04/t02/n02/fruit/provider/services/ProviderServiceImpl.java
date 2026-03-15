@@ -67,4 +67,8 @@ public class ProviderServiceImpl implements ProviderService {
         return ProviderMapper.toProviderDTO(
                 providerRepository.save(existingProvider));
     }
+
+    @Override
+    public void deleteProvider(Long id) {
+    }
 }

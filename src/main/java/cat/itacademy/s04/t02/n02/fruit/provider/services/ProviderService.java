@@ -14,4 +14,6 @@ public interface ProviderService {
     ResponseProviderDTO getProviderByID(Long id);
 
     ResponseProviderDTO updateProvider(Long id, RequestProviderDTO updateProviderDTO);
+
+    void deleteProvider(Long id);
 }
