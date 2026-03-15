@@ -163,6 +163,51 @@ class FruitControllerTest {
     }
 
     @Test
+    void getAllFruits_ProviderIdParam_whenProviderExists_shouldReturnTheFruitList() throws Exception {
+
+        List<ResponseFruitDTO> output = List.of(
+                new ResponseFruitDTO(1L, "Apple", 2, 10L),
+                new ResponseFruitDTO(2L, "Banana", 1, 10L)
+        );
+
+        when(fruitService.getFruitsByProviderId(10L)).thenReturn(output);
+
+        mockMvc.perform(get("/fruits")
+                .param("providerId", "10"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").isArray())
+                .andExpect(jsonPath("$.length()").value(2))
+                .andExpect(jsonPath("$.[0].id").value(1L))
+                .andExpect(jsonPath("$.[0].name").value("Apple"))
+                .andExpect(jsonPath("$.[0].weightInKilos").value(2))
+                .andExpect(jsonPath("$.[0].providerId").value(10L))
+                .andExpect(jsonPath("$.[1].id").value(2L))
+                .andExpect(jsonPath("$.[1].name").value("Banana"))
+                .andExpect(jsonPath("$.[1].weightInKilos").value(1))
+                .andExpect(jsonPath("$.[1].providerId").value(10L));
+
+        verify(fruitService).getFruitsByProviderId(10L);
+    }
+
+    @Test
+    void getAllFruits_ProviderIdParam_whenProviderDoesNotExist_shouldReturn404NotFound() throws Exception {
+
+        Long providerId = 1L;
+
+        when(fruitService.getFruitsByProviderId(providerId))
+                .thenThrow(new ResourceNotFoundException("Provider not found with id: " + providerId));
+
+        mockMvc.perform(get("/fruits")
+                .param("providerId", "1"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status").value(HttpStatus.NOT_FOUND.value()))
+                .andExpect(jsonPath("$.message").value("Provider not found with id: " + providerId))
+                .andExpect(jsonPath("$.errors").doesNotExist());
+
+        verify(fruitService).getFruitsByProviderId(providerId);
+    }
+
+    @Test
     void getFruitByID_whenFruitExists_shouldReturn200andTheFruitRequested() throws Exception {
 
         long id = 1L;
