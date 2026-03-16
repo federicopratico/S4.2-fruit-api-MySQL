@@ -6,8 +6,10 @@ import cat.itacademy.s04.t02.n02.fruit.fruit.dtos.ResponseFruitDTO;
 import cat.itacademy.s04.t02.n02.fruit.fruit.dtos.UpdateFruitDTO;
 import cat.itacademy.s04.t02.n02.fruit.fruit.model.Fruit;
 import cat.itacademy.s04.t02.n02.fruit.fruit.repository.FruitRepository;
+import cat.itacademy.s04.t02.n02.fruit.provider.dtos.ResponseProviderDTO;
 import cat.itacademy.s04.t02.n02.fruit.provider.model.Provider;
 import cat.itacademy.s04.t02.n02.fruit.provider.services.ProviderService;
+import org.aspectj.apache.bcel.classfile.Module;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -98,6 +100,43 @@ class FruitServiceImplTest {
         assertEquals(0, result.size());
 
         verify(fruitRepository).findAll();
+    }
+
+    @Test
+    void getFruitsByProvider_whenProviderExists_shouldReturnFruitList() {
+
+        Long providerId = 10L;
+        Provider provider = new Provider(providerId, "Provider", "Spain");
+
+        Fruit fruit = new Fruit(1L, "Banana", 2, provider);
+
+        when(providerService.getProviderByID(providerId))
+                .thenReturn(new ResponseProviderDTO(10L, "Provider", "Spain"));
+        when(fruitRepository.findFruitsByProviderId(providerId)).thenReturn(List.of(fruit));
+
+        List<ResponseFruitDTO> result = fruitService.getFruitsByProviderId(providerId);
+
+        assertNotNull(result);
+        assertEquals(1, result.size());
+        assertEquals(1L, result.getFirst().id());
+        assertEquals("Banana", result.getFirst().name());
+        assertEquals(2, result.getFirst().weightInKilos());
+        assertEquals(10L, result.getFirst().providerId());
+
+        verify(providerService).getProviderByID(providerId);
+        verify(fruitRepository).findFruitsByProviderId(providerId);
+    }
+
+    @Test
+    void getFruitsByProvider_whenProviderDoesNotExist_shouldThrowResourceNotFoundException() {
+        Long providerId = 10L;
+
+        when(providerService.getProviderByID(providerId))
+                .thenThrow(new ResourceNotFoundException("Provider not found with id: " + providerId));
+
+        assertThrows(ResourceNotFoundException.class, () -> fruitService.getFruitsByProviderId(providerId));
+
+        verify(providerService).getProviderByID(providerId);
     }
 
     @Test
