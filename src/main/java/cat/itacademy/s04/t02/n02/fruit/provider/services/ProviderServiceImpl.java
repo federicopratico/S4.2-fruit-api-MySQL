@@ -10,6 +10,7 @@ import cat.itacademy.s04.t02.n02.fruit.provider.dtos.ResponseProviderDTO;
 import cat.itacademy.s04.t02.n02.fruit.provider.mappers.ProviderMapper;
 import cat.itacademy.s04.t02.n02.fruit.provider.model.Provider;
 import cat.itacademy.s04.t02.n02.fruit.provider.repository.ProviderRepository;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -22,7 +23,7 @@ public class ProviderServiceImpl implements ProviderService {
 
     private FruitService fruitService;
 
-    public ProviderServiceImpl(ProviderRepository providerRepository, FruitService fruitService) {
+    public ProviderServiceImpl(ProviderRepository providerRepository, @Lazy FruitService fruitService) {
         this.providerRepository = providerRepository;
         this.fruitService = fruitService;
     }
