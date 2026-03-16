@@ -1,0 +1,25 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: fruit_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: fruit_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
+
+
+#  **Cosa fa ogni sezione:**
+#  ```
+#  image            → versione MySQL da usare
+#  container_name   → nome del container
+#environment      → variabili d'ambiente:
+#  MYSQL_ROOT_PASSWORD → password dell'utente root
+#  MYSQL_DATABASE      → crea automaticamente il DB all'avvio
+#  ports            → 3306:3306 → porta locale:porta container
+#  volumes          → persiste i dati anche se il container si ferma
